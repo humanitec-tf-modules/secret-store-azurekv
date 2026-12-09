@@ -22,6 +22,7 @@ Prerequisites:
 - The Humanitec Operator is installed on the cluster, either beforehand or in the same configuration as the module. See [Installation order](#installation-order)
 - If you use Workload Identity, the [OIDC issuer and Workload Identity](https://learn.microsoft.com/azure/aks/workload-identity-deploy-cluster) are enabled on the AKS cluster
 - For an Environment-local secret store, the Environment namespace exists
+- The credentials of the `kubernetes` provider can `list` CustomResourceDefinitions (resource `customresourcedefinitions` in the API group `apiextensions.k8s.io`) cluster-wide, which requires a ClusterRole bound by a ClusterRoleBinding. The module looks up the `SecretStore` CRD on every plan, see [Installation order](#installation-order). If the credentials are restricted to some namespaces, the plan fails with `Forbidden`
 
 The Key Vault must be located in the Azure subscription of the `azurerm` provider passed in to the module. The module also requires an `azuread` provider configured for the tenant of the Key Vault. It only manages Microsoft Entra ID objects with it if `auth_method` is `service_principal`, but you need to pass it in either way.
 
